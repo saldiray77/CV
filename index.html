@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saldıray Yıldıray Çakmak | Logistics Director Portfolio</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* --- GENEL AYARLAR --- */
+        :root {
+            --primary: #0f172a; 
+            --secondary: #1e293b; 
+            --accent: #d97706; 
+            --text-light: #f8fafc;
+            --text-dim: #94a3b8;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif; background-color: var(--primary); color: var(--text-light); overflow-x: hidden; line-height: 1.6; }
+
+        /* --- ARKAPLAN EFEKTİ --- */
+        .bg-network {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(217, 119, 6, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 40%);
+            z-index: -2;
+        }
+        .grid-lines {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: -1;
+            animation: moveGrid 120s linear infinite;
+        }
+        @keyframes moveGrid { from { background-position: 0 0; } to { background-position: 120px 120px; } }
+
+        /* --- NAVİGASYON --- */
+        nav {
+            position: fixed; top: 0; width: 100%; background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 5%; z-index: 1000;
+        }
+        .logo { font-size: 1.2rem; font-weight: 800; letter-spacing: 1px; color: var(--text-light); text-transform: uppercase; }
+        .logo span { color: var(--accent); }
+        .lang-switcher button {
+            background: transparent; border: 1px solid var(--text-dim); color: var(--text-dim);
+            padding: 6px 12px; margin-left: 5px; cursor: pointer; border-radius: 4px; transition: var(--transition); font-size: 0.85rem;
+        }
+        .lang-switcher button:hover, .lang-switcher button.active {
+            border-color: var(--accent); color: var(--accent); background: rgba(217, 119, 6, 0.1);
+        }
+
+        /* --- HERO --- */
+        header {
+            min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; padding: 120px 20px 80px;
+        }
+        
+        /* FOTOĞRAF AYARLARI */
+        .profile-container {
+            position: relative;
+            width: 180px; height: 180px; margin-bottom: 30px;
+        }
+        .profile-img {
+            width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+            border: 4px solid var(--accent); 
+            box-shadow: 0 0 30px rgba(217, 119, 6, 0.3);
+            display: block;
+            background-color: var(--secondary); /* Resim yüklenirken arka plan */
+        }
+        /* Yedek görüntü (Fotoğraf yoksa) */
+        .profile-placeholder {
+            width: 100%; height: 100%; border-radius: 50%; 
+            background: var(--secondary); border: 4px solid var(--accent);
+            display: none; 
+            align-items: center; justify-content: center;
+            font-size: 3rem; font-weight: bold; color: var(--accent);
+            box-shadow: 0 0 30px rgba(217, 119, 6, 0.3);
+        }
+
+        h1 { font-size: 3.5rem; margin-bottom: 10px; font-weight: 800; letter-spacing: -1px; }
+        .role-title { font-size: 1.4rem; color: var(--accent); margin-bottom: 25px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; }
+        .summary-text { max-width: 800px; margin: 0 auto; color: var(--text-dim); font-size: 1.1rem; }
+        
+        .contact-info { margin-top: 30px; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        
+        /* TIKLANABİLİR İLETİŞİM KUTULARI */
+        .contact-item { 
+            display: flex; align-items: center; gap: 10px; 
+            color: var(--text-light); font-size: 0.95rem; 
+            background: rgba(255,255,255,0.05); padding: 10px 20px; 
+            border-radius: 30px; text-decoration: none; /* Alt çizgiyi kaldır */
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+        .contact-item:hover {
+            background: rgba(217, 119, 6, 0.2);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            cursor: pointer;
+        }
+        .contact-item i { color: var(--accent); }
+
+        /* --- SECTIONS --- */
+        section { padding: 80px 10%; max-width: 1400px; margin: 0 auto; }
+        .section-title { font-size: 2rem; border-left: 5px solid var(--accent); padding-left: 20px; margin-bottom: 50px; color: var(--text-light); }
+
+        /* --- CARDS --- */
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 60px; }
+        .card {
+            background: var(--secondary); padding: 30px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition); position: relative; overflow: hidden;
+        }
+        .card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .card i { font-size: 2rem; color: var(--accent); margin-bottom: 20px; }
+        .card h3 { margin-bottom: 15px; font-size: 1.2rem; }
+        .card p { color: var(--text-dim); font-size: 0.9rem; }
+
+        /* --- TIMELINE --- */
+        .timeline { position: relative; border-left: 2px solid rgba(255,255,255,0.1); margin-left: 10px; padding-left: 30px; }
+        .timeline-item { margin-bottom: 50px; position: relative; }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -36px; top: 5px; width: 12px; height: 12px;
+            background: var(--accent); border-radius: 50%; box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.2);
+        }
+        .date { font-size: 0.85rem; color: var(--accent); font-weight: bold; margin-bottom: 5px; display: block; text-transform: uppercase; letter-spacing: 1px; }
+        .job-title { font-size: 1.5rem; margin-bottom: 5px; color: #fff; }
+        .company { font-size: 1.1rem; color: var(--text-dim); font-style: italic; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .company i { font-size: 0.9rem; }
+        .duties { list-style: none; }
+        .duties li { position: relative; padding-left: 20px; margin-bottom: 8px; color: #cbd5e1; font-size: 0.95rem; }
+        .duties li::before { content: '▹'; position: absolute; left: 0; color: var(--accent); }
+
+        /* --- SKILLS --- */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .skill-tag { background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px; text-align: center; font-weight: 500; border: 1px solid transparent; transition: 0.3s; }
+        .skill-tag:hover { border-color: var(--accent); background: rgba(217, 119, 6, 0.1); }
+
+        /* --- FOOTER --- */
+        footer { text-align: center; padding: 50px; color: var(--text-dim); font-size: 0.9rem; border-top: 1px solid rgba(255,255,255,0.05); }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .hero-stats { gap: 20px; }
+            nav { padding: 15px 20px; }
+            .timeline { margin-left: 0; border-left: none; padding-left: 0; }
+            .timeline-item::before { display: none; }
+            .timeline-item { border-left: 2px solid var(--accent); padding-left: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-network"></div>
+    <div class="grid-lines"></div>
+
+    <nav>
+        <div class="logo">S.Y. <span>CAKMAK</span></div>
+        <div class="lang-switcher">
+            <button onclick="setLang('tr')" class="active">TR</button>
+            <button onclick="setLang('en')">EN</button>
+            <button onclick="setLang('ru')">RU</button>
+            <button onclick="setLang('cn')">CN</button>
+        </div>
+    </nav>
+
+    <header>
+        <div class="profile-container">
+            <img src="profile.jpg" alt="Saldıray Yıldıray Çakmak" class="profile-img" onerror="this.style.display='none'; document.getElementById('placeholder-initials').style.display='flex'">
+            <div id="placeholder-initials" class="profile-placeholder">SC</div>
+        </div>
+        
+        <h1 data-i18n="name">SALDIRAY YILDIRAY ÇAKMAK</h1>
+        <div class="role-title" data-i18n="role">Logistics & Supply Chain Director</div>
+        
+        <p class="summary-text" data-i18n="summary">
+            A highly accomplished, results-driven Logistics and Supply Chain Director with over 25 years of progressive experience. Deep expertise in FEA, customs operations, and multi-country supply chain management across Russia, CIS, and Turkey.
+        </p>
+        
+        <div class="contact-info">
+            <a href="mailto:sycmoscow@gmail.com" class="contact-item">
+                <i class="fas fa-envelope"></i> sycmoscow@gmail.com
+            </a>
+            <a href="tel:+79199641580" class="contact-item">
+                <i class="fas fa-phone"></i> +7 919 964 15 80 (RU)
+            </a>
+            <a href="tel:+905357241713" class="contact-item">
+                <i class="fas fa-phone"></i> +90 535 724 1713 (TR)
+            </a>
+            <div class="contact-item"><i class="fas fa-map-marker-alt"></i> Moscow / Istanbul</div>
+        </div>
+    </header>
+
+    <section>
+        <h2 class="section-title" data-i18n="insights_title">Strategic Competencies & Insights</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <i class="fas fa-globe-europe"></i>
+                <h3 data-i18n="card1_title">Cross-Border Operations</h3>
+                <p data-i18n="card1_desc">Expert management of logistics flow between Turkey, Russia, and CIS countries. Deep understanding of customs clearance & law in multiple jurisdictions.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-qrcode"></i>
+                <h3 data-i18n="card2_title">Compliance & Certification</h3>
+                <p data-i18n="card2_desc">Successful implementation of mandatory national compliance projects like "Chestny Znak" (QR labeling) and EAC certification without disruption.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-warehouse"></i>
+                <h3 data-i18n="card3_title">WMS & Optimization</h3>
+                <p data-i18n="card3_desc">Setting up large-scale warehouse operations, implementing WMS/ERP systems, and reducing shrinkage/inaccuracy through rigorous inventory systems.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title" data-i18n="exp_title">Professional Experience</h2>
+        <div class="timeline">
+            
+            <div class="timeline-item">
+                <span class="date">Nov 2010 - Feb 2025</span>
+                <h3 class="job-title" data-i18n="job1_title">Logistics Director</h3>
+                <div class="company"><i class="fas fa-building"></i> Colin's (Retail/Textile) | Russia, CIS, Turkey</div>
+                <ul class="duties">
+                    <li data-i18n="job1_d1">Directed a comprehensive logistics department, overseeing all customs, transport, warehousing, and procurement for 200+ stores.</li>
+                    <li data-i18n="job1_d2">Achieved significant savings in annual logistics costs by strategically renegotiating contracts.</li>
+                    <li data-i18n="job1_d3">Implemented mandatory QR labeling and EAC certification projects ensuring zero disruption.</li>
+                    <li data-i18n="job1_d4">Spearheaded the integration of new IT systems (WMS/ERP), reducing delivery lead times.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <span class="date">Sep 2006 - Nov 2010</span>
+                <h3 class="job-title" data-i18n="job2_title">Import-Export Manager</h3>
+                <div class="company"><i class="fas fa-map-marker-alt"></i> Turkey</div>
+                <ul class="duties">
+                    <li data-i18n="job2_d1">Managed end-to-end logistics, import/export operations, and strategic planning.</li>
+                    <li data-i18n="job2_d2">Focused on optimizing international shipping routes and compliance documentation.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <span class="date">Feb 2002 - Sep 2005</span>
+                <h3 class="job-title" data-i18n="job3_title">Manager</h3>
+                <div class="company"><i class="fas fa-building"></i> Adali Tekstil Sanayi ve Ticaret</div>
+                <ul class="duties">
+                    <li data-i18n="job3_d1">Developed and executed wholesale and retail sales strategies.</li>
+                </ul>
+            </div>
+
+             <div class="timeline-item">
+                <span class="date">1994 - 2001</span>
+                <h3 class="job-title" data-i18n="job4_title">Earlier Professional Experience</h3>
+                <div class="company">Koray Yapi, Soyak Int., Tekfen Const.</div>
+                <ul class="duties">
+                    <li data-i18n="job4_d1">Various roles in Purchasing, Logistics, and Public Relations within the Construction industry.</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title" data-i18n="skills_title">Languages & Skills</h2>
+        <div class="cards-grid" style="grid-template-columns: 1fr 1fr;">
+            <div>
+                <h3 style="margin-bottom:20px; color:var(--accent);" data-i18n="lang_header">Languages</h3>
+                <div class="skills-grid">
+                    <div class="skill-tag">Turkish (Native)</div>
+                    <div class="skill-tag">Russian (Professional)</div>
+                    <div class="skill-tag">English (C1 Advanced)</div>
+                    <div class="skill-tag">Chinese (Basic)</div>
+                </div>
+            </div>
+            <div>
+                <h3 style="margin-bottom:20px; color:var(--accent);" data-i18n="tech_header">Technical Skills</h3>
+                <div class="skills-grid">
+                    <div class="skill-tag">Microsoft Dynamics Axapta</div>
+                    <div class="skill-tag">WMS Systems</div>
+                    <div class="skill-tag">Customs Legislation (FEA)</div>
+                    <div class="skill-tag">Budgeting & Planning</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title" data-i18n="edu_title">Education</h2>
+        <div class="timeline-item" style="padding-bottom: 0; margin-bottom: 20px;">
+            <span class="date">1994 - 1997</span>
+            <h3 class="job-title" data-i18n="edu1">Business Administration</h3>
+            <div class="company">Moscow Faculty of Open Education</div>
+        </div>
+        <div class="timeline-item" style="padding-bottom: 0; margin-bottom: 0;">
+            <span class="date">1988</span>
+            <h3 class="job-title" data-i18n="edu2">Mathematics</h3>
+            <div class="company">Uskudar Burhan Felek Lyceum, Istanbul</div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Saldıray Yıldıray Çakmak. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const translations = {
+            en: {
+                name: "SALDIRAY YILDIRAY ÇAKMAK",
+                role: "Logistics & Supply Chain Director",
+                summary: "A highly accomplished, results-driven Logistics and Supply Chain Director with over 25 years of progressive experience. Deep expertise in FEA, customs operations, and multi-country supply chain management across Russia, CIS, and Turkey.",
+                insights_title: "Strategic Competencies & Insights",
+                card1_title: "Cross-Border Operations",
+                card1_desc: "Expert management of logistics flow between Turkey, Russia, and CIS countries. Deep understanding of customs clearance & law in multiple jurisdictions.",
+                card2_title: "Compliance & Certification",
+                card2_desc: "Successful implementation of mandatory national compliance projects like 'Chestny Znak' (QR labeling) and EAC certification without disruption.",
+                card3_title: "WMS & Optimization",
+                card3_desc: "Setting up large-scale warehouse operations, implementing WMS/ERP systems, and reducing shrinkage/inaccuracy through rigorous inventory systems.",
+                exp_title: "Professional Experience",
+                job1_title: "Logistics Director",
+                job1_d1: "Directed a comprehensive logistics department, overseeing all customs, transport, warehousing, and procurement for 200+ stores.",
+                job1_d2: "Achieved significant savings in annual logistics costs by strategically renegotiating contracts.",
+                job1_d3: "Implemented mandatory QR labeling and EAC certification projects ensuring zero disruption.",
+                job1_d4: "Spearheaded the integration of new IT systems (WMS/ERP), reducing delivery lead times.",
+                job2_title: "Import-Export Manager",
+                job2_d1: "Managed end-to-end logistics, import/export operations, and strategic planning.",
+                job2_d2: "Focused on optimizing international shipping routes and compliance documentation.",
+                job3_title: "Manager",
+                job3_d1: "Developed and executed wholesale and retail sales strategies.",
+                job4_title: "Earlier Professional Experience",
+                job4_d1: "Various roles in Purchasing, Logistics, and Public Relations within the Construction industry (Koray Yapi, Soyak, Tekfen).",
+                skills_title: "Languages & Skills",
+                lang_header: "Languages",
+                tech_header: "Technical Skills",
+                edu_title: "Education",
+                edu1: "Business Administration (Moscow)",
+                edu2: "Mathematics (Istanbul)"
+            },
+            tr: {
+                name: "SALDIRAY YILDIRAY ÇAKMAK",
+                role: "Lojistik ve Tedarik Zinciri Direktörü",
+                summary: "Perakende ve Tekstil sektöründe 15 yılı aşkın üst düzey yöneticilik olmak üzere, 25 yılı aşkın deneyime sahip, sonuç odaklı Lojistik ve Tedarik Zinciri Direktörü. Rusya Federasyonu, BDT ülkeleri ve Türkiye genelinde Dış Ticaret (VEM), gümrük operasyonları ve çok uluslu tedarik zinciri yönetiminde derin uzmanlık.",
+                insights_title: "Stratejik Yetkinlikler & İçgörüler",
+                card1_title: "Sınır Ötesi Operasyonlar",
+                card1_desc: "Türkiye, Rusya ve BDT ülkeleri arasındaki lojistik akışının uzman yönetimi. Çoklu yetki alanlarında gümrükleme ve mevzuat konusunda derin bilgi.",
+                card2_title: "Uyumluluk & Sertifikasyon",
+                card2_desc: "'Chestny Znak' (Karekod etiketleme) ve EAC sertifikasyonu gibi zorunlu ulusal uyumluluk projelerinin kesintisiz uygulanması.",
+                card3_title: "WMS & Optimizasyon",
+                card3_desc: "Büyük ölçekli depo operasyonlarının kurulumu, WMS/ERP sistemlerinin entegrasyonu ve envanter doğruluğunun artırılması.",
+                exp_title: "Profesyonel Deneyim",
+                job1_title: "Lojistik Direktörü",
+                job1_d1: "200'den fazla mağaza için gümrük, nakliye, depolama ve satın alma operasyonlarını denetleyen kapsamlı bir lojistik departmanını yönettim.",
+                job1_d2: "Sözleşmeleri stratejik olarak yeniden müzakere ederek yıllık lojistik maliyetlerinde önemli tasarruf sağladım.",
+                job1_d3: "Dış ticaret faaliyetlerinde sıfır aksama sağlayarak zorunlu QR etiketleme ve EAC projelerini yönettim.",
+                job1_d4: "Teslimat sürelerini kısaltan yeni IT sistemlerinin (WMS/ERP) entegrasyonuna öncülük ettim.",
+                job2_title: "İthalat-İhracat Müdürü",
+                job2_d1: "Uçtan uca lojistik, ithalat/ihracat operasyonları ve stratejik planlamayı yönettim.",
+                job2_d2: "Uluslararası nakliye rotalarının optimizasyonu ve uyumluluk belgelerine odaklandım.",
+                job3_title: "Yönetici",
+                job3_d1: "Toptan ve perakende satış stratejileri geliştirdim ve uyguladım.",
+                job4_title: "Önceki Profesyonel Deneyim",
+                job4_d1: "İnşaat sektöründe Satın Alma, Lojistik ve Halkla İlişkiler alanlarında çeşitli roller (Koray Yapı, Soyak, Tekfen).",
+                skills_title: "Diller & Yetenekler",
+                lang_header: "Diller",
+                tech_header: "Teknik Yetenekler",
+                edu_title: "Eğitim",
+                edu1: "İşletme Yönetimi (Moskova)",
+                edu2: "Matematik (Üsküdar Burhan Felek Lisesi)"
+            },
+            ru: {
+                name: "САЛДЫРАЙ ЙЫЛДЫРАЙ ЧАКМАК",
+                role: "Директор по логистике и SCM",
+                summary: "Высококвалифицированный, ориентированный на результат директор по логистике и цепочке поставок с более чем 25-летним опытом. Глубокие знания в области ВЭД, таможенных операций и управления цепочками поставок в РФ, СНГ и Турции.",
+                insights_title: "Ключевые компетенции",
+                card1_title: "Трансграничные операции",
+                card1_desc: "Экспертное управление логистическими потоками между Турцией, Россией и странами СНГ. Глубокое понимание таможенного законодательства.",
+                card2_title: "Комплаенс и Сертификация",
+                card2_desc: "Успешная реализация обязательных проектов по маркировке «Честный ЗНАК» (QR) и сертификации EAC без сбоев в поставках.",
+                card3_title: "WMS и Оптимизация",
+                card3_desc: "Организация работы крупных складов, внедрение систем WMS/ERP и сокращение потерь/неточностей инвентаризации.",
+                exp_title: "Опыт работы",
+                job1_title: "Директор по логистике",
+                job1_d1: "Руководил комплексным логистическим отделом (таможня, транспорт, склад) для 200+ магазинов.",
+                job1_d2: "Добился значительной экономии затрат за счет пересмотра контрактов.",
+                job1_d3: "Успешно внедрил обязательную маркировку QR и сертификацию EAC.",
+                job1_d4: "Возглавил интеграцию новой IT-системы (WMS/ERP), сократив время доставки.",
+                job2_title: "Менеджер по импорту-экспорту",
+                job2_d1: "Управление комплексной логистикой, операциями по импорту/экспорту.",
+                job2_d2: "Оптимизация международных маршрутов и документации.",
+                job3_title: "Менеджер",
+                job3_d1: "Разработка и реализация стратегий оптовых и розничных продаж.",
+                job4_title: "Предыдущий опыт",
+                job4_d1: "Различные роли в закупках и логистике в строительной отрасли (Koray Yapi, Soyak, Tekfen).",
+                skills_title: "Языки и Навыки",
+                lang_header: "Языки",
+                tech_header: "Технические навыки",
+                edu_title: "Образование",
+                edu1: "Бизнес-администрирование (Москва)",
+                edu2: "Математика (Стамбул)"
+            },
+            cn: {
+                name: "SALDIRAY YILDIRAY ÇAKMAK",
+                role: "物流与供应链总监",
+                summary: "一位成就卓著、以结果为导向的物流与供应链总监，拥有超过25年的丰富经验，其中包括在零售/纺织行业担任高级领导职务超过15年。在俄罗斯联邦、独联体国家和土耳其的对外经济活动（FEA）、海关业务和多国供应链管理方面拥有深厚的专业知识。",
+                insights_title: "战略能力与洞察",
+                card1_title: "跨境运营",
+                card1_desc: "专业管理土耳其、俄罗斯和独联体国家之间的物流流转。对多国海关清关和法律有深刻理解。",
+                card2_title: "合规与认证",
+                card2_desc: "成功实施强制性国家合规项目，如“Chestny Znak”（二维码标签）和EAC认证，确保业务零中断。",
+                card3_title: "WMS与优化",
+                card3_desc: "建立大型仓库运营，实施WMS/ERP系统，并通过严格的库存系统减少损耗/误差。",
+                exp_title: "职业经历",
+                job1_title: "物流总监",
+                job1_d1: "领导综合物流部门，负责200多家门店的所有海关、运输、仓储和采购业务。",
+                job1_d2: "通过战略性地重新谈判合同，实现了年度物流成本的显著节约。",
+                job1_d3: "实施强制性QR标签和EAC认证项目，确保供应链零中断。",
+                job1_d4: "主导新IT系统（WMS/ERP）的整合，缩短了平均交货时间。",
+                job2_title: "进出口经理",
+                job2_d1: "管理端到端物流、进出口业务和战略规划。",
+                job2_d2: "专注于优化国际运输路线和合规文件。",
+                job3_title: "经理",
+                job3_d1: "制定并执行批发和零售销售策略。",
+                job4_title: "早期职业经历",
+                job4_d1: "在建筑行业（Koray Yapi, Soyak, Tekfen）担任采购、物流和公关等多种职务。",
+                skills_title: "语言与技能",
+                lang_header: "语言",
+                tech_header: "技术技能",
+                edu_title: "教育背景",
+                edu1: "工商管理 (莫斯科)",
+                edu2: "数学 (伊斯坦布尔)"
+            }
+        };
+
+        function setLang(lang) {
+            document.querySelectorAll('.lang-switcher button').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.textContent.toLowerCase() === lang) btn.classList.add('active');
+            });
+
+            const t = translations[lang];
+            
+            // Text Content Updates
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if(t[key]) {
+                    el.style.opacity = 0;
+                    setTimeout(() => {
+                        el.textContent = t[key];
+                        el.style.opacity = 1;
+                    }, 200);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
